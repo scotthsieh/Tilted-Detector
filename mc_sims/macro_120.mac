@@ -1,0 +1,306 @@
+/control/verbose 0 
+/tracking/verbose 0
+/control/saveHistory
+/run/verbose 1
+/run/numberOfThreads 1 
+/run/initialize
+/gun/energy 1 keV
+/run/beamOn 0
+/gun/energy 2 keV
+/run/beamOn 0
+/gun/energy 3 keV
+/run/beamOn 0
+/gun/energy 4 keV
+/run/beamOn 0
+/gun/energy 5 keV
+/run/beamOn 0
+/gun/energy 6 keV
+/run/beamOn 0
+/gun/energy 7 keV
+/run/beamOn 0
+/gun/energy 8 keV
+/run/beamOn 0
+/gun/energy 9 keV
+/run/beamOn 0
+/gun/energy 10 keV
+/run/beamOn 0
+/gun/energy 11 keV
+/run/beamOn 0
+/gun/energy 12 keV
+/run/beamOn 0
+/gun/energy 13 keV
+/run/beamOn 0
+/gun/energy 14 keV
+/run/beamOn 0
+/gun/energy 15 keV
+/run/beamOn 0
+/gun/energy 16 keV
+/run/beamOn 0
+/gun/energy 17 keV
+/run/beamOn 0
+/gun/energy 18 keV
+/run/beamOn 0
+/gun/energy 19 keV
+/run/beamOn 0
+/gun/energy 20 keV
+/run/beamOn 0
+/gun/energy 21 keV
+/run/beamOn 0
+/gun/energy 22 keV
+/run/beamOn 0
+/gun/energy 23 keV
+/run/beamOn 0
+/gun/energy 24 keV
+/run/beamOn 0
+/gun/energy 25 keV
+/run/beamOn 0
+/gun/energy 26 keV
+/run/beamOn 0
+/gun/energy 27 keV
+/run/beamOn 0
+/gun/energy 28 keV
+/run/beamOn 0
+/gun/energy 29 keV
+/run/beamOn 0
+/gun/energy 30 keV
+/run/beamOn 1
+/gun/energy 31 keV
+/run/beamOn 1
+/gun/energy 32 keV
+/run/beamOn 2
+/gun/energy 33 keV
+/run/beamOn 3
+/gun/energy 34 keV
+/run/beamOn 4
+/gun/energy 35 keV
+/run/beamOn 5
+/gun/energy 36 keV
+/run/beamOn 8
+/gun/energy 37 keV
+/run/beamOn 11
+/gun/energy 38 keV
+/run/beamOn 16
+/gun/energy 39 keV
+/run/beamOn 22
+/gun/energy 40 keV
+/run/beamOn 31
+/gun/energy 41 keV
+/run/beamOn 35
+/gun/energy 42 keV
+/run/beamOn 40
+/gun/energy 43 keV
+/run/beamOn 45
+/gun/energy 44 keV
+/run/beamOn 51
+/gun/energy 45 keV
+/run/beamOn 58
+/gun/energy 46 keV
+/run/beamOn 66
+/gun/energy 47 keV
+/run/beamOn 73
+/gun/energy 48 keV
+/run/beamOn 83
+/gun/energy 49 keV
+/run/beamOn 93
+/gun/energy 50 keV
+/run/beamOn 104
+/gun/energy 51 keV
+/run/beamOn 109
+/gun/energy 52 keV
+/run/beamOn 115
+/gun/energy 53 keV
+/run/beamOn 121
+/gun/energy 54 keV
+/run/beamOn 126
+/gun/energy 55 keV
+/run/beamOn 132
+/gun/energy 56 keV
+/run/beamOn 139
+/gun/energy 57 keV
+/run/beamOn 146
+/gun/energy 58 keV
+/run/beamOn 221
+/gun/energy 59 keV
+/run/beamOn 368
+/gun/energy 60 keV
+/run/beamOn 310
+/gun/energy 61 keV
+/run/beamOn 173
+/gun/energy 62 keV
+/run/beamOn 176
+/gun/energy 63 keV
+/run/beamOn 170
+/gun/energy 64 keV
+/run/beamOn 172
+/gun/energy 65 keV
+/run/beamOn 172
+/gun/energy 66 keV
+/run/beamOn 174
+/gun/energy 67 keV
+/run/beamOn 245
+/gun/energy 68 keV
+/run/beamOn 249
+/gun/energy 69 keV
+/run/beamOn 195
+/gun/energy 70 keV
+/run/beamOn 180
+/gun/energy 71 keV
+/run/beamOn 149
+/gun/energy 72 keV
+/run/beamOn 150
+/gun/energy 73 keV
+/run/beamOn 151
+/gun/energy 74 keV
+/run/beamOn 153
+/gun/energy 75 keV
+/run/beamOn 155
+/gun/energy 76 keV
+/run/beamOn 157
+/gun/energy 77 keV
+/run/beamOn 157
+/gun/energy 78 keV
+/run/beamOn 158
+/gun/energy 79 keV
+/run/beamOn 161
+/gun/energy 80 keV
+/run/beamOn 162
+/gun/energy 81 keV
+/run/beamOn 160
+/gun/energy 82 keV
+/run/beamOn 157
+/gun/energy 83 keV
+/run/beamOn 156
+/gun/energy 84 keV
+/run/beamOn 154
+/gun/energy 85 keV
+/run/beamOn 153
+/gun/energy 86 keV
+/run/beamOn 152
+/gun/energy 87 keV
+/run/beamOn 150
+/gun/energy 88 keV
+/run/beamOn 150
+/gun/energy 89 keV
+/run/beamOn 148
+/gun/energy 90 keV
+/run/beamOn 145
+/gun/energy 91 keV
+/run/beamOn 143
+/gun/energy 92 keV
+/run/beamOn 137
+/gun/energy 93 keV
+/run/beamOn 134
+/gun/energy 94 keV
+/run/beamOn 135
+/gun/energy 95 keV
+/run/beamOn 132
+/gun/energy 96 keV
+/run/beamOn 129
+/gun/energy 97 keV
+/run/beamOn 126
+/gun/energy 98 keV
+/run/beamOn 121
+/gun/energy 99 keV
+/run/beamOn 117
+/gun/energy 100 keV
+/run/beamOn 114
+/gun/energy 101 keV
+/run/beamOn 110
+/gun/energy 102 keV
+/run/beamOn 106
+/gun/energy 103 keV
+/run/beamOn 99
+/gun/energy 104 keV
+/run/beamOn 95
+/gun/energy 105 keV
+/run/beamOn 92
+/gun/energy 106 keV
+/run/beamOn 87
+/gun/energy 107 keV
+/run/beamOn 82
+/gun/energy 108 keV
+/run/beamOn 75
+/gun/energy 109 keV
+/run/beamOn 70
+/gun/energy 110 keV
+/run/beamOn 64
+/gun/energy 111 keV
+/run/beamOn 58
+/gun/energy 112 keV
+/run/beamOn 53
+/gun/energy 113 keV
+/run/beamOn 47
+/gun/energy 114 keV
+/run/beamOn 41
+/gun/energy 115 keV
+/run/beamOn 36
+/gun/energy 116 keV
+/run/beamOn 29
+/gun/energy 117 keV
+/run/beamOn 23
+/gun/energy 118 keV
+/run/beamOn 16
+/gun/energy 119 keV
+/run/beamOn 8
+/gun/energy 120 keV
+/run/beamOn 0
+/gun/energy 121 keV
+/run/beamOn 0
+/gun/energy 122 keV
+/run/beamOn 0
+/gun/energy 123 keV
+/run/beamOn 0
+/gun/energy 124 keV
+/run/beamOn 0
+/gun/energy 125 keV
+/run/beamOn 0
+/gun/energy 126 keV
+/run/beamOn 0
+/gun/energy 127 keV
+/run/beamOn 0
+/gun/energy 128 keV
+/run/beamOn 0
+/gun/energy 129 keV
+/run/beamOn 0
+/gun/energy 130 keV
+/run/beamOn 0
+/gun/energy 131 keV
+/run/beamOn 0
+/gun/energy 132 keV
+/run/beamOn 0
+/gun/energy 133 keV
+/run/beamOn 0
+/gun/energy 134 keV
+/run/beamOn 0
+/gun/energy 135 keV
+/run/beamOn 0
+/gun/energy 136 keV
+/run/beamOn 0
+/gun/energy 137 keV
+/run/beamOn 0
+/gun/energy 138 keV
+/run/beamOn 0
+/gun/energy 139 keV
+/run/beamOn 0
+/gun/energy 140 keV
+/run/beamOn 0
+/gun/energy 141 keV
+/run/beamOn 0
+/gun/energy 142 keV
+/run/beamOn 0
+/gun/energy 143 keV
+/run/beamOn 0
+/gun/energy 144 keV
+/run/beamOn 0
+/gun/energy 145 keV
+/run/beamOn 0
+/gun/energy 146 keV
+/run/beamOn 0
+/gun/energy 147 keV
+/run/beamOn 0
+/gun/energy 148 keV
+/run/beamOn 0
+/gun/energy 149 keV
+/run/beamOn 0
+/gun/energy 150 keV
+/run/beamOn 0

@@ -1,0 +1,27 @@
+# Macro file for the initialization of example B1
+# in interactive session
+#
+# Set some default verbose
+/control/verbose 0
+/tracking/verbose 0
+/control/saveHistory
+/run/verbose 1
+
+/run/numberOfThreads 1
+
+/run/initialize
+
+/gun/energy 60 keV
+/run/beamOn 6000
+
+/gun/energy 70 keV
+/run/beamOn 6000
+
+/gun/energy 80 keV
+/run/beamOn 6000
+
+/gun/energy 90 keV
+/run/beamOn 6000
+
+/gun/energy 100 keV
+/run/beamOn 6000
