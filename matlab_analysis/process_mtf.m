@@ -2,14 +2,17 @@
 
 %fileSet = ["conv_1_scan.out", "conv_0p5_scan.out", "tilt_0p5_scan.out"];
 
-DO_OVERTILT = true;
+DO_OVERTILT = false;
+
+% how much crosstalk for Cartesian neighbors spills in?
+CROSSTALK_LEVEL = 0.1; 
 
 if (DO_OVERTILT)
-    fileSuffix = ["conv_1_scan.out", "conv_0p5_scan.out", "tilt_0p5_scan.out", ...
-        "tilt_75_scan.out", "tilt15x_scan.out", "tilt20x_scan.out"];
+    fileSuffix = ["conv_1_scan.out", "conv_0p5_scan.out", "tilt_0p5_scan.out", "tilt_75_scan.out", "tilt15x_scan.out", "tilt20x_scan.out", "CdTe"];
     prefixList = ["60keV_", "120keV_"];
     caseLabels = ["conventional, 1.0 mm", "conventional, 0.5 mm", ...
-        "tilted, 0.5 mm", "tilted, 0.5 mm", "1.5x tilt, 0.5 mm", "2.0x tilt, 0.5 mm"];
+        "tilted, 0.5 mm", "tilted, 0.5 mm", "1.5x tilt, 0.5 mm", "2.0x tilt, 0.5 mm", ...
+        "CdTe, 0.3 mm"];
 else
     fileSuffix = ["conv_1_scan.out", "conv_0p5_scan.out", "tilt_0p5_scan.out"];
     prefixList = ["60keV_", "120keV_"];
@@ -51,52 +54,119 @@ for filePrefix = prefixList
             truncFig = 250;
         end
 
-        % load up the output log
-        % skip the first line, which is just a timestamp
-        % structure of the log is:
-        % X Y Z E S
-        % where X Y Z are spatial coordinates of energy deposition
-        %       E is the amount of energy deposited, or -9 for a new photon
-        %       start (hardcoded magic number)
-        %       S is the "type" of deposition: 2 for scintillator, 1 otherwise
-        %       specifically, 2 is used for the "scoring volume" defined in GEANT4
-
-        A = dlmread("../mc_sims/output/" + fileSet(ii), " ", 1, 0);
-
-        % define the internal grid used for the Monte Carlo raster scan
-        n_steps = 60;
-        aperture = zeros(n_steps, n_steps);
-
-        % iterate through the log, build up the aperture
-        histo = [];
-        accumCenter = 0;
-        accumAny = 0;
-        idx = 1;
-        firstLine = true;
-        for kk = 1:size(A,1)
-            if A(kk,4) == -9
-                if (firstLine)
-                    % handle the initial condition, otherwise we would dump an
-                    % empty event into the first entry of the file
-                    firstLine = false;
-                    continue;
-                end
-                histo = [histo, accumAny];
-                aperture(idx) = aperture(idx) + accumCenter;
-                accumCenter = 0;
-                accumAny = 0;
-                idx = idx + 1;
-                if (idx > n_steps^2)
-                    % reset the raster scan loop
-                    idx = 1;
-                end
+        if (fileSuffix(ii) == "CdTe")
+            pxSize = 0.3;
+            drawLines = 2*[50 65];
+            truncFig = 200;
+            % alternate pathway for CdTe?
+            % irradiate a 3 mm by 3 mm region, step size of 50 microns
+            % goes from -0.975:1.975 in 50 micron steps * 60 steps by convention
+            % repeat with 100 X-rays per location 
+            % count nHits when at least 20 keV (2,000) charges are in pixel
+            if (filePrefix == "60keV_")
+                dd = process_CdTe_events(60, 1.6);
+            elseif (filePrefix == "120keV_")
+                dd = process_CdTe_events(120, 1.6);
             else
-                if (A(kk,5) == 2) % only for energy dep within scintillator
-                    accumAny = accumAny + A(kk,4);
-                    xx = A(kk,1);
-                    yy = A(kk,2);
-                    if ( xx >= 0 && xx <= pxSize && yy >= 0 && yy <= pxSize)
-                        accumCenter = accumCenter + A(kk,4);
+                error("wrong settings");
+            end
+            n_steps = 60;
+            aperture = zeros(n_steps, n_steps);
+
+            % construct a 60x60 aperture function, stepped at 50 microns.
+            % for each point, sample N_REP events, and calc the probability
+            % of getting at least 20 keV in the pixel with a SD of 32
+            % microns.
+
+            N_CDTE_REP = 10;
+            CDTE_MM = 0.3; 
+            histo = []; % not used in this loop
+            % mm spacing, designed to do centering
+            stepSpace = -1.475 + 60/1000 * (0:59);
+            for xIdx = 1:n_steps
+                for yIdx = 1:n_steps
+                    randIdx = randi(19000, [1, N_CDTE_REP]);
+                    nCts = 0;
+                    % get a list of charges, each 0.1 keV
+                    for rr = randIdx
+                        chargeLocSet = [];
+                        eventList = dd{rr};
+                        for ee = 1:size(eventList, 1)
+                            xxCharge = stepSpace(xIdx) + eventList(ee,1);
+                            yyCharge = stepSpace(yIdx) + eventList(ee,2);
+                            chargeLocSet = [chargeLocSet; repmat([xxCharge, yyCharge], [eventList(ee,3), 1])];
+                        end
+                        % perturb and count
+                        if numel(chargeLocSet) == 0
+                            continue;
+                            histo = [histo, 0];
+                        end
+                        chargeLocSet = chargeLocSet + randn(size(chargeLocSet)) * 0.032; % SD size
+                        nSurvive = sum( (chargeLocSet(:,1) >= 0) .* (chargeLocSet(:,1) <= CDTE_MM) .* ...
+                             (chargeLocSet(:,2) >= 0) .* (chargeLocSet(:,2) <= CDTE_MM));
+                        if (nSurvive > 200) % 20 keV
+                            nCts = nCts + 1;
+                        end
+                        histo = [histo, size(chargeLocSet,1)/10];
+                    end
+                    aperture(xIdx, yIdx) = nCts / N_CDTE_REP;
+                    
+                end
+            end
+            
+        else
+            % load up the output log
+            % skip the first line, which is just a timestamp
+            % structure of the log is:
+            % X Y Z E S
+            % where X Y Z are spatial coordinates of energy deposition
+            %       E is the amount of energy deposited, or -9 for a new photon
+            %       start (hardcoded magic number)
+            %       S is the "type" of deposition: 2 for scintillator, 1 otherwise
+            %       specifically, 2 is used for the "scoring volume" defined in GEANT4
+    
+            A = dlmread("../mc_sims/output/" + fileSet(ii), " ", 1, 0);
+    
+            % define the internal grid used for the Monte Carlo raster scan
+            n_steps = 60;
+            aperture = zeros(n_steps, n_steps);
+    
+            % iterate through the log, build up the aperture
+            histo = [];
+            accumCenter = 0;
+            accumAny = 0;
+            idx = 1;
+            firstLine = true;
+            for kk = 1:size(A,1)
+                if A(kk,4) == -9
+                    if (firstLine)
+                        % handle the initial condition, otherwise we would dump an
+                        % empty event into the first entry of the file
+                        firstLine = false;
+                        continue;
+                    end
+                    histo = [histo, accumAny];
+                    aperture(idx) = aperture(idx) + accumCenter;
+                    accumCenter = 0;
+                    accumAny = 0;
+                    idx = idx + 1;
+                    if (idx > n_steps^2)
+                        % reset the raster scan loop
+                        idx = 1;
+                    end
+                else
+                    if (A(kk,5) == 2) % only for energy dep within scintillator
+                        accumAny = accumAny + A(kk,4);
+                        xx = A(kk,1);
+                        yy = A(kk,2);
+    
+                        if ( xx >= 0 && xx <= pxSize && yy >= 0 && yy <= pxSize)
+                            accumCenter = accumCenter + A(kk,4);
+                        elseif ( xx >= -pxSize && xx <= 2*pxSize && yy >= 0 && yy <= pxSize)
+                            accumCenter = accumCenter + A(kk,4) * CROSSTALK_LEVEL;
+                        elseif ( xx >= 0 && xx <= pxSize && yy >= -pxSize && yy <= 2*pxSize)
+                            accumCenter = accumCenter + A(kk,4) * CROSSTALK_LEVEL;
+                        end
                     end
                 end
             end
@@ -167,7 +237,7 @@ for mm = 1:2
 
     colorSet = orderedcolors("gem");
     fprintf('MTF TABLE: 10%% cutoffs\nradial\tx-MTF\tdiag-1\tdiag-2\n')
-    for ll = 1:6
+    for ll = 1:7
         % radial average MTF
         figure(1);
         gridThis = mtfSets{mm,ll};
@@ -189,7 +259,7 @@ for mm = 1:2
         %fR(phaseTheta < thetaRange(1)) = max(fR(:));
         %fR(phaseTheta > thetaRange(2)) = max(fR(:));
 
-        for mtfType = 1:4
+        for mtfType = [1:4]
             % choose how frequently we want to sample in our gridding
 
             if (mtfType == 1) % radial average
@@ -238,7 +308,7 @@ for mm = 1:2
             end
             lType = ["-", "-.", "-.", "-."];
             lw = [1.75, 1,1,1];
-            if (ll <= 4)
+            if (ll <= 4 || ll == 7)
                 plot(foundF, foundMTF, lType{mtfType}, 'LineWidth', lw(mtfType), 'Color', colorSet(ll,:));
                 hold all;
             end
@@ -275,7 +345,8 @@ disp('[done]')
 legend('conventional 1.0 mm px, radial avg', 'single direction', '', '', ...
     'conventional 0.5 mm px, radial avg', 'single direction', '', '', ...
     'tilted, 0.5 mm px', 'single direction', '', '', ...
-    'tilted, 0.75 mm px, radial avg', 'single direction', '', '');
+    'tilted, 0.75 mm px, radial avg', 'single direction', '', '', ...
+    'CdTe, 0.3 mm px, radial avg', 'single direction', '', '');
 
 %% just visualize this
 
